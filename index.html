@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surfside Angels LLC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #122040;
+      --gold: #c9a84c;
+      --gold-light: #e8c96e;
+      --white: #f5f5f0;
+      --gray: #8a8f9a;
+      --light-bg: #f0ede8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0a1628 0%, #122040 50%, #0e1e3a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 70% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 20% 80%, rgba(10,22,40,0.6) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Diagonal accent lines */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55%;
+      height: 130%;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 40px,
+        rgba(201,168,76,0.04) 40px,
+        rgba(201,168,76,0.04) 41px
+      );
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.35);
+      padding: 0.4rem 1.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,245,240,0.55);
+      margin-top: 1.5rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.4rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.4rem;
+      border: 1px solid rgba(245,245,240,0.3);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* ── AMAZON BADGE ── */
+    .amazon-strip {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 1.4rem 2rem;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,245,240,0.6);
+    }
+    .amazon-strip strong { color: var(--gold); }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--light-bg);
+      color: var(--navy);
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .about h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .about p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #3a4055;
+      font-weight: 300;
+    }
+
+    .stat-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stat {
+      border-left: 3px solid var(--gold);
+      padding-left: 1.2rem;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--navy);
+    }
+
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6a7085;
+      margin-top: 0.3rem;
+    }
+
+    /* ── APPLY / FORM ── */
+    .apply {
+      background: var(--navy);
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .apply::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 60px,
+        rgba(201,168,76,0.03) 60px,
+        rgba(201,168,76,0.03) 61px
+      );
+    }
+
+    .apply .container { position: relative; z-index: 1; }
+
+    .apply-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .apply h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .apply-sub {
+      font-size: 1.05rem;
+      color: rgba(245,245,240,0.55);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060e1a;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    footer .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(245,245,240,0.3);
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: rgba(245,245,240,0.4);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--gold); }
+
+    /* ── HEALTHCARE MRF ── */
+    .mrf {
+      background: #060e1a;
+      padding: 0 2rem 2rem;
+      text-align: center;
+    }
+    .mrf p {
+      font-size: 0.72rem;
+      color: rgba(245,245,240,0.22);
+    }
+    .mrf a { color: rgba(201,168,76,0.5); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">South Florida · Amazon Delivery Partner</div>
+    <h1>Surfside<span>Angels</span></h1>
+    <p class="hero-sub">We Do Logistics</p>
+    <div class="hero-cta">
+      <a href="mailto:zalmi@surfsideangels.com" class="btn-primary">Free Consultation</a>
+      <a href="#apply" class="btn-outline">We're Hiring</a>
+    </div>
+  </section>
+
+  <!-- AMAZON STRIP -->
+  <div class="amazon-strip">
+    <strong>Proud Amazon Delivery Service Partner</strong> &nbsp;·&nbsp; Serving South Florida
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-label">About Us</div>
+          <h2>We Know Logistics</h2>
+          <p>
+            At Surfside Angels we know logistics inside and out — from high-level shipping strategy and cost reduction consulting, to boots-on-the-ground last mile delivery as a proud Amazon Delivery Service Partner in South Florida. Whether you need to cut your shipping overhead or get packages to your customers' doors, our angels are always available for you.
+          </p>
+        </div>
+        <div class="stat-block">
+          <div class="stat">
+            <div class="stat-num">DSP</div>
+            <div class="stat-label">Amazon Partner</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Last Mile</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">↓</div>
+            <div class="stat-label">Lower Costs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">FL</div>
+            <div class="stat-label">South Florida</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="apply" id="apply">
+    <div class="container">
+      <div class="apply-header">
+        <div class="section-label">We Are Hiring</div>
+        <h2>Apply Today</h2>
+        <p class="apply-sub">Looking for a career in last mile delivery? Apply today for a Delivery Associate position.</p>
+      </div>
+
+      <div style="text-align:center; margin-top: 1rem;">
+        <a href="https://us-4.fountain.com/apply/delivery-service-partner/opening/delivery-associate-surfside-angels-llc?brand_id=all"
+           target="_blank" rel="noopener" class="btn-primary"
+           style="font-size:1.2rem; padding: 1.1rem 3rem; display:inline-block;">
+          Apply Now →
+        </a>
+        <p style="margin-top:1.2rem; font-size:0.85rem; color:rgba(245,245,240,0.35); font-weight:300;">
+          You'll be taken to our secure application portal
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTING -->
+  <section style="background:#0d1a2e; padding: 6rem 2rem; position:relative; overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);pointer-events:none;"></div>
+    <div class="container" style="position:relative;z-index:1;">
+
+      <div style="text-align:center; margin-bottom:3.5rem;">
+        <div class="section-label">Logistics Consulting</div>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); line-height:1; margin-bottom:1rem;">
+          Are You Paying Too Much<br>To Ship?
+        </h2>
+        <p style="font-size:1.05rem; color:rgba(245,245,240,0.5); font-weight:300; max-width:520px; margin:0 auto; line-height:1.75;">
+          Most businesses leave significant money on the table with their shipping contracts. We know where to find it.
+        </p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin-bottom:3.5rem;">
+
+        <div style="border:1px solid rgba(201,168,76,0.18); padding:2rem; background:rgba(255,255,255,0.02);">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--gold); letter-spacing:0.05em; margin-bottom:0.75rem;">Carrier Rate Analysis</div>
+          <p style="font-size:0.95rem; color:rgba(245,245,240,0.5); font-weight:300; line-height:1.7;">
+            We audit your existing carrier agreements and benchmark them against what the market actually offers — identifying overcharges most companies never know exist.
+          </p>
+        </div>
+
+        <div style="border:1px solid rgba(201,168,76,0.18); padding:2rem; background:rgba(255,255,255,0.02);">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--gold); letter-spacing:0.05em; margin-bottom:0.75rem;">Contract Negotiation</div>
+          <p style="font-size:0.95rem; color:rgba(245,245,240,0.5); font-weight:300; line-height:1.7;">
+            Backed by real operational experience, we negotiate on your behalf — securing better rates, terms, and service guarantees with major carriers.
+          </p>
+        </div>
+
+        <div style="border:1px solid rgba(201,168,76,0.18); padding:2rem; background:rgba(255,255,255,0.02);">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--gold); letter-spacing:0.05em; margin-bottom:0.75rem;">Last Mile Strategy</div>
+          <p style="font-size:0.95rem; color:rgba(245,245,240,0.5); font-weight:300; line-height:1.7;">
+            The last mile is where margins are won or lost. We help businesses design smarter delivery strategies that cut costs without sacrificing customer experience.
+          </p>
+        </div>
+
+      </div>
+
+      <div style="border-top:1px solid rgba(201,168,76,0.15); padding-top:2.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem;">
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:1.2rem; font-weight:600; letter-spacing:0.08em; color:var(--white); margin-bottom:0.4rem;">
+            Let's talk about your shipping spend.
+          </div>
+          <p style="font-size:0.9rem; color:rgba(245,245,240,0.4); font-weight:300;">
+            No commitment. We'll tell you honestly whether we can help.
+          </p>
+        </div>
+        <a href="mailto:zalmi@surfsideangels.com" class="btn-primary" style="white-space:nowrap;">
+          Get a Free Consultation
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Surfside Angels LLC</div>
+    <p>
+      © 2024 Surfside Angels LLC — All Rights Reserved
+    </p>
+  </footer>
+
+  <div class="mrf">
+    <p>
+      Healthcare Bluebook publishes the Machine-Readable Files on behalf of Surfside Angels LLC.
+      <a href="https://mrf.healthcarebluebook.com/RCI" target="_blank">https://mrf.healthcarebluebook.com/RCI</a>
+    </p>
+  </div>
+
+
+
+</body>
+</html>
